@@ -13,6 +13,7 @@ export const useCompactExplorer = (groupedData: GroupedData[]) => {
         if (expandedCategories.size === 0 && allCategoryIds.length > 0) {
             setExpandedCategories(new Set(allCategoryIds));
         }
+        console.log("test")
     }, [allCategoryIds.length]);
 
     const toggleCategory = (catId: string) => {
@@ -44,7 +45,7 @@ export const useCompactExplorer = (groupedData: GroupedData[]) => {
     // Listen for Search Panel Events
     useEffect(() => {
         if (!groupedData) return;
-        
+
         const handleHighlightEvent = (e: CustomEvent<{ expId: string, scriptId: string }>) => {
             const { expId, scriptId } = e.detail;
 
